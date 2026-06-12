@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_db5
+    restart: always
+    environment:
+      # we can use :-sth to set default value for variable
+      POSTGRES_USER: ${DB_USER:-springbean}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-123}
+      POSTGRES_DB: ${DB_NAME:-springbean_db}
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+
+# command to check or verify docker with config evn
+# if our file named docker-compose.yml " docker compose config "
+# else " docker compose -f config "
